@@ -6,15 +6,16 @@ Summary:	Engrampa - an archive manager for MATE
 Summary(pl.UTF-8):	Engrampa - zarządca archiwów dla środowiska MATE
 Summary(pt_BR.UTF-8):	Engrampa - gerenciador de arquivos compactados para o MATE
 Name:		engrampa
-Version:	1.28.2
+Version:	1.28.7
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
-Source0:	https://pub.mate-desktop.org/releases/1.28/%{name}-%{version}.tar.xz
-# Source0-md5:	5a9e58842f019eddaa30d9fa85c7e957
+#Source0Download: https://github.com/mate-desktop/engrampa/releases
+Source0:	https://github.com/mate-desktop/engrampa/releases/download/v%{version}/%{name}-%{version}.tar.xz
+# Source0-md5:	5750b26e82bee3da4251604e6a21f448
 URL:		https://wiki.mate-desktop.org/mate-desktop/applications/engrampa/
 BuildRequires:	autoconf >= 2.61
-BuildRequires:	automake >= 1:1.9
+BuildRequires:	automake >= 1:1.11
 %{?with_caja:BuildRequires:	caja-devel >= 1.17.1}
 BuildRequires:	docbook-dtd412-xml
 BuildRequires:	gettext-tools >= 0.19.8
@@ -38,9 +39,9 @@ Requires(post,postun):	desktop-file-utils
 Requires(post,postun):	gtk-update-icon-cache
 Requires(post,postun):	hicolor-icon-theme
 Requires(post,postun):	scrollkeeper
-Requires:	glib2 >= 1:2.50.0
-Requires:	gtk+3 >= 3.22.0
-Requires:	json-glib >= 0.14.0
+Requires:	glib2%{?_isa} >= 1:2.50.0
+Requires:	gtk+3%{?_isa} >= 3.22.0
+Requires:	json-glib%{?_isa} >= 0.14.0
 Suggests:	bzip2
 Suggests:	cpio
 Suggests:	gzip
@@ -78,8 +79,8 @@ pacote e extrair os arquivos de um pacote.
 Summary:	Engrampa (archive manager) extension for Caja (MATE file manager)
 Summary(pl.UTF-8):	Rozszerzenie Engrampa (zarządca archiwów) dla zarządcy plików Caja
 Group:		X11/Applications
-Requires:	%{name} = %{version}-%{release}
-Requires:	caja >= 1.17.1
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	caja%{?_isa} >= 1.17.1
 Obsoletes:	mate-file-manager-extension-engrampa < 1.8.0
 
 %description -n caja-extension-engrampa
@@ -112,8 +113,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__rm} $RPM_BUILD_ROOT%{_libdir}/caja/extensions-2.0/*.la
 
-# outdated copies of es,ur
-%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/{es_ES,ur_PK}
+# outdated copies of ur
+%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/ur_PK
 # not supported by glibc (2.34)
 %{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/{frp,ie,jv,ku_IQ,pms}
 
@@ -151,6 +152,6 @@ rm -rf $RPM_BUILD_ROOT
 %if %{with caja}
 %files -n caja-extension-engrampa
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/caja/extensions-2.0/libcaja-engrampa.so
+%{_libdir}/caja/extensions-2.0/libcaja-engrampa.so
 %{_datadir}/caja/extensions/libcaja-engrampa.caja-extension
 %endif
