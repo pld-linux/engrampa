@@ -7,7 +7,7 @@ Summary(pl.UTF-8):	Engrampa - zarządca archiwów dla środowiska MATE
 Summary(pt_BR.UTF-8):	Engrampa - gerenciador de arquivos compactados para o MATE
 Name:		engrampa
 Version:	1.28.7
-Release:	1
+Release:	2
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/mate-desktop/engrampa/releases
@@ -116,7 +116,7 @@ rm -rf $RPM_BUILD_ROOT
 # outdated copies of ur
 %{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/ur_PK
 # not supported by glibc (2.34)
-%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/{frp,ie,jv,ku_IQ,pms}
+%{__rm} -r $RPM_BUILD_ROOT%{_datadir}/locale/{frp,ie,jv,ku_IQ,nah,nqo,pms,tzm,zh-Hans}
 
 %find_lang engrampa --with-mate
 
